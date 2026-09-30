@@ -3,144 +3,92 @@
 
 <head>
 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Golden Jewels Junior School</title>
     <link rel="icon" type="image/png" href="images/logo.png">
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Contact Us | Golden Jewels Junior School</title>
-
-<link rel="stylesheet" href="css/style.css">
-<link rel="icon" type="image/png" href="images/logo.png">
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 
 </head>
 
 <body>
 
-<header>
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="Golden Jewels Junior School Logo">
+            <div class="logo-text">
+                <h2>Golden Jewels</h2>
+                <p>JUNIOR SCHOOL</p>
+            </div>
+        </div>
 
-<div class="logo">
+        <div class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</div>
 
-<img src="images/logo.png" alt="Logo">
+        <nav id="navbar">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-<div>
+    <section class="page-hero">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>We would love to hear from you. Reach out to learn more about admissions and school life.</p>
+        </div>
+    </section>
 
-<h2>Golden Jewels</h2>
+    <section>
+        <div class="container contact-grid">
+            <div class="contact-card">
+                <h3>Get in Touch</h3>
+                <p>📍 School Address Here</p>
+                <p>📞 +256 764 094 209</p>
+                <p>✉️ admin.goldenjewels@gmail.com</p>
+            </div>
 
-<p>Junior School</p>
+            <div class="contact-card">
+                <form class="contact-form">
+                    <input type="text" placeholder="Your Name" />
+                    <input type="email" placeholder="Your Email" />
+                    <input type="text" placeholder="Subject" />
+                    <textarea rows="5" placeholder="Your Message"></textarea>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
 
-</div>
+    <section class="cta">
+        <div class="container">
+            <h2>Visit Our School</h2>
+            <p>Come and see how we nurture excellence, character, and confidence in every learner.</p>
+            <a href="index.html" class="btn">Back Home</a>
+        </div>
+    </section>
 
-</div>
+    <footer>
+        <div class="footer-content">
+            <h3>Golden Jewels Junior School</h3>
+            <p>📍 Bweyogerere, Kampala</p>
+            <p>📞 +256 764 094 209</p>
+            <p>✉️ admin.goldenjewels@gmail.com</p>
+        </div>
+    </footer>
 
-<nav>
+    <a href="https://wa.me/256764094209" class="whatsapp" target="_blank" rel="noopener">
+        <img src="images/whatsapp.png" alt="WhatsApp" />
+    </a>
 
-<ul>
+    <button id="topBtn" aria-label="Back to top">↑</button>
 
-<li><a href="index.html">Home</a></li>
-
-<li><a href="about.html">About</a></li>
-
-<li><a href="academics.html">Academics</a></li>
-
-<li><a href="gallery.html">Gallery</a></li>
-
-<li><a href="contact.html"class="active">Contact</a></li>
-
-</ul>
-
-</nav>
-
-</header>
-
-<section class="page-banner">
-
-<h1>Contact Us</h1>
-
-<p>
-
-We'd love to hear from you.
-
-</p>
-
-</section>
-
-<section class="contact-info">
-
-<div class="contact-card">
-
-<h2>School Address</h2>
-
-<p>Bweyogerere-Kampala, Uganda</p>
-
-</div>
-
-<div class="contact-card">
-
-<h2>Telephone</h2>
-
-<p><a href="tel:+256764094209">+256 764094209</a></p>
-
-</div>
-
-<div class="contact-card">
-
-<h2>Email</h2>
-
-<p><a href="mailto:admin.goldenjewels@gmail.com">admin.goldenjewels@gmail.com</a></p>
-
-</div>
-
-<div class="contact-card">
-
-<h2>Office Hours</h2>
-
-<p>Monday - Friday<br>8:00 AM - 5:00 PM</p>
-
-</div>
-
-</section>
-
-<section class="contact-form">
-
-<h2>Send Us a Message</h2>
-
-<form>
-
-<input type="text" placeholder="Full Name" required>
-
-<input type="email" placeholder="Email Address"required>
-
-<input type="text" placeholder="Phone Number">
-
-<textarea rows="6" placeholder="Your Message"></textarea>
-
-<button class="btn">
-
-Send Message
-
-</button>
-
-</form>
-
-</section>
-
-<footer>
-
-<h2>Golden Jewels Junior School</h2>
-
-<p>Every Child Can</p>
-
-<p>© 2026 Golden Jewels Junior School</p>
-
-</footer>
-
-<script src="js/script.js"></script>
-
-<button id="topBtn">↑</button>
+    <script src="js/script.js"></script>
 
 </body>
 

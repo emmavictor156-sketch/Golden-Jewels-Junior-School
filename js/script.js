@@ -3,63 +3,80 @@ const menuToggle = document.getElementById("menu-toggle");
 const navbar = document.getElementById("navbar");
 
 if (menuToggle && navbar) {
-    menuToggle.addEventListener("click", () => {
-        navbar.classList.toggle("active");
-    });
+  menuToggle.addEventListener("click", () => {
+    navbar.classList.toggle("active");
+  });
 
-    document.querySelectorAll("#navbar a").forEach(link => {
-        link.addEventListener("click", () => {
-            navbar.classList.remove("active");
-        });
+  document.querySelectorAll("#navbar a").forEach(link => {
+    link.addEventListener("click", () => {
+      navbar.classList.remove("active");
     });
+  });
 }
 
 // Sticky Header
 window.addEventListener("scroll", () => {
-    const header = document.querySelector("header");
-    if (header) {
-        header.classList.toggle("scrolled", window.scrollY > 50);
-    }
+  const header = document.querySelector("header");
+  if (header) {
+    header.classList.toggle("scrolled", window.scrollY > 50);
+  }
 });
 
-const slides = document.querySelectorAll(".slide");
+// Hero slider
+const heroSlides = document.querySelectorAll(".hero-slide");
+const heroDots = document.querySelectorAll(".hero-dot");
 
-let current = 0;
+if (heroSlides.length > 0) {
+  let heroIndex = 0;
 
-function nextSlide(){
+  function showHeroSlide(index) {
+    heroSlides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === index);
+    });
 
-slides[current].classList.remove("active");
+    heroDots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === index);
+    });
+  }
 
-current++;
+  setInterval(() => {
+    heroIndex = (heroIndex + 1) % heroSlides.length;
+    showHeroSlide(heroIndex);
+  }, 5000);
 
-if(current >= slides.length){
-
-current = 0;
-
+  heroDots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      heroIndex = index;
+      showHeroSlide(heroIndex);
+    });
+  });
 }
 
-slides[current].classList.add("active");
-
-}
-
-setInterval(nextSlide,3000);
-
+// Scroll to top button
 const topBtn = document.getElementById("topBtn");
 
-window.onscroll = function () {
-    if (
-        document.body.scrollTop > 300 ||
-        document.documentElement.scrollTop > 300
-    ) {
-        topBtn.style.display = "block";
-    } else {
-        topBtn.style.display = "none";
-    }
-};
+if (topBtn) {
+  window.addEventListener("scroll", () => {
+    const shouldShow = window.scrollY > 300;
+    topBtn.style.display = shouldShow ? "block" : "none";
+  });
 
-topBtn.onclick = function () {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+  topBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+// Simple page fade-ins
+const revealEls = document.querySelectorAll(".reveal");
+
+if (revealEls.length) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      }
     });
-};
+  }, { threshold: 0.15 });
+
+  revealEls.forEach((el) => observer.observe(el));
+}
